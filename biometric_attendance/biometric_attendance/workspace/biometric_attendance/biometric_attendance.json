@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"header1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Biometric Attendance</b></span>\",\"col\":12}},{\"id\":\"XkzRo-WWxU\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"DocType\",\"col\":3}},{\"id\":\"YIqQlSJEq1\",\"type\":\"card\",\"data\":{\"card_name\":\"Biometric Attendance\",\"col\":4}}]",
+ "content": "[{\"id\": \"header1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Biometric Attendance</b></span>\", \"col\": 12}}, {\"id\": \"card_emp\", \"type\": \"card\", \"data\": {\"card_name\": \"Employee Details\", \"col\": 4}}, {\"id\": \"card_bio\", \"type\": \"card\", \"data\": {\"card_name\": \"Biometric Machine\", \"col\": 4}}, {\"id\": \"card_hol\", \"type\": \"card\", \"data\": {\"card_name\": \"Holiday & Leave\", \"col\": 4}}, {\"id\": \"card_att\", \"type\": \"card\", \"data\": {\"card_name\": \"Attendance\", \"col\": 4}}]",
  "creation": "2026-07-08 18:11:43.262771",
  "custom_blocks": [],
  "docstatus": 0,
@@ -16,11 +16,21 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Biometric Attendance",
-   "link_count": 9,
+   "label": "Employee Details",
+   "link_count": 2,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Employee",
+   "link_count": 0,
+   "link_to": "Employee",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   },
   {
    "hidden": 0,
@@ -35,12 +45,11 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Employee",
-   "link_count": 0,
-   "link_to": "Employee",
+   "label": "Biometric Machine",
+   "link_count": 2,
    "link_type": "DocType",
    "onboard": 0,
-   "type": "Link"
+   "type": "Card Break"
   },
   {
    "hidden": 0,
@@ -65,12 +74,11 @@
   {
    "hidden": 0,
    "is_query_report": 0,
-   "label": "Holiday List",
-   "link_count": 0,
-   "link_to": "Holiday List",
+   "label": "Holiday & Leave",
+   "link_count": 3,
    "link_type": "DocType",
    "onboard": 0,
-   "type": "Link"
+   "type": "Card Break"
   },
   {
    "hidden": 0,
@@ -106,6 +114,15 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Attendance",
+   "link_count": 1,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Attendance",
    "link_count": 0,
    "link_to": "Attendance",
    "link_type": "DocType",
@@ -113,7 +130,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-07-09 13:52:51.944972",
+ "modified": "2026-07-10 00:00:00.000000",
  "modified_by": "Administrator",
  "module": "Biometric Attendance",
  "name": "Biometric Attendance",
@@ -124,15 +141,6 @@
  "quick_lists": [],
  "roles": [],
  "sequence_id": 1.0,
- "shortcuts": [
-  {
-   "color": "Grey",
-   "doc_view": "List",
-   "label": "DocType",
-   "link_to": "DocType",
-   "stats_filter": "[]",
-   "type": "DocType"
-  }
- ],
+ "shortcuts": [],
  "title": "Biometric Attendance"
 }

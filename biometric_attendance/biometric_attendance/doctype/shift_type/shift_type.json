@@ -1,19 +1,58 @@
 {
-  "doctype": "DocType",
-  "name": "Shift Type",
-  "module": "Biometric Attendance",
-  "custom": 0,
-  "autoname": "field:shift_name",
-  "naming_rule": "By fieldname",
-  "fields": [
-    {"fieldname": "shift_name", "fieldtype": "Data", "label": "Shift Name", "reqd": 1, "unique": 1},
-    {"fieldname": "start_time", "fieldtype": "Time", "label": "Start Time", "reqd": 1},
-    {"fieldname": "end_time", "fieldtype": "Time", "label": "End Time", "reqd": 1},
-    {"fieldname": "grace_period_minutes", "fieldtype": "Int", "label": "Grace Period (minutes)", "default": "60", "description": "How late an employee can check in before being marked Half Day"},
-    {"fieldname": "required_working_hours", "fieldtype": "Float", "label": "Required Working Hours", "default": "8"}
-  ],
-  "permissions": [
-    {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
-    {"role": "HR Manager", "read": 1, "write": 1, "create": 1, "delete": 1}
-  ]
+    "doctype": "DocType",
+    "name": "Shift Type",
+    "module": "Biometric Attendance",
+    "custom": 0,
+    "autoname": "field:shift_name",
+    "naming_rule": "By fieldname",
+    "fields": [
+        {
+            "fieldname": "shift_name",
+            "fieldtype": "Data",
+            "label": "Shift Name",
+            "reqd": 1,
+            "unique": 1
+        },
+        {
+            "fieldname": "start_time",
+            "fieldtype": "Time",
+            "label": "Start Time",
+            "reqd": 1
+        },
+        {
+            "fieldname": "end_time",
+            "fieldtype": "Time",
+            "label": "End Time",
+            "reqd": 1
+        },
+        {
+            "fieldname": "grace_period_minutes",
+            "fieldtype": "Int",
+            "label": "Grace Period (minutes)",
+            "default": "60",
+            "description": "How late an employee can check in before being marked Half Day"
+        },
+        {
+            "fieldname": "required_working_hours",
+            "fieldtype": "Float",
+            "label": "Required Working Hours",
+            "default": "8"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "HR Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        }
+    ]
 }

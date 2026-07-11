@@ -1,18 +1,65 @@
 {
-  "doctype": "DocType",
-  "name": "Biometric Log",
-  "module": "Biometric Attendance",
-  "custom": 0,
-  "autoname": "hash",
-  "naming_rule": "Random",
-  "fields": [
-    {"fieldname": "biometric_user_id", "fieldtype": "Data", "label": "Biometric User ID", "reqd": 1},
-    {"fieldname": "employee", "fieldtype": "Link", "options": "Employee", "label": "Employee", "description": "Resolved automatically by matching biometric_user_id; left blank if no match found"},
-    {"fieldname": "device", "fieldtype": "Link", "options": "Biometric Device", "label": "Device"},
-    {"fieldname": "punch_time", "fieldtype": "Datetime", "label": "Punch Time", "reqd": 1},
-    {"fieldname": "processed", "fieldtype": "Check", "label": "Processed", "default": "0"}
-  ],
-  "permissions": [
-    {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1}
-  ]
+    "doctype": "DocType",
+    "name": "Biometric Log",
+    "module": "Biometric Attendance",
+    "custom": 0,
+    "autoname": "hash",
+    "naming_rule": "Random",
+    "fields": [
+        {
+            "fieldname": "biometric_user_id",
+            "fieldtype": "Data",
+            "label": "Biometric User ID",
+            "reqd": 1
+        },
+        {
+            "fieldname": "employee",
+            "fieldtype": "Link",
+            "options": "Employee",
+            "label": "Employee",
+            "description": "Resolved automatically by matching biometric_user_id; left blank if no match found"
+        },
+        {
+            "fieldname": "employee_name",
+            "fieldtype": "Data",
+            "label": "Employee Name",
+            "fetch_from": "employee.employee_name",
+            "read_only": 1,
+            "in_list_view": 1
+        },
+        {
+            "fieldname": "device",
+            "fieldtype": "Link",
+            "options": "Biometric Device",
+            "label": "Device"
+        },
+        {
+            "fieldname": "punch_time",
+            "fieldtype": "Datetime",
+            "label": "Punch Time",
+            "reqd": 1
+        },
+        {
+            "fieldname": "processed",
+            "fieldtype": "Check",
+            "label": "Processed",
+            "default": "0"
+        },
+        {
+            "fieldname": "sync_batch",
+            "fieldtype": "Data",
+            "label": "Sync Batch",
+            "read_only": 1,
+            "description": "Timestamp of the sync run that created this record"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        }
+    ]
 }

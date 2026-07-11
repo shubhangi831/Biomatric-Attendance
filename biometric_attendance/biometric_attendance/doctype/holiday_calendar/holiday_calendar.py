@@ -1,23 +1,24 @@
+# Copyright (c) 2026, You and contributors
+# For license information, please see license.txt
+
+# import frappe
+# from frappe.model.document import Document
+
+
+# class HolidayCalendar(Document):
+# 	pass
+
 import frappe
 from frappe.model.document import Document
 
 
 class HolidayCalendar(Document):
-    def on_update(self):
-        created = 0
-        for row in self.holidays:
-            if not row.holiday_date:
-                continue
-            if frappe.db.exists("Holiday List", {"holiday_date": row.holiday_date}):
-                continue
-            frappe.get_doc(
-                {
-                    "doctype": "Holiday List",
-                    "holiday_date": row.holiday_date,
-                    "description": row.description,
-                }
-            ).insert(ignore_permissions=True)
-            created += 1
+	def validate(self):
+		# Prevent duplicate dates within the same calendar
+		seen = set()
+		for row in self.holidays:
+			if row.holiday_date in seen:
+				frappe.throw(f"Duplicate holiday date: {row.holiday_date}")
+			seen.add(row.holiday_date)
 
-        if created:
-            frappe.msgprint(f"{created} new holiday(s) added to Holiday List")
+

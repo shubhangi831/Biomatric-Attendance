@@ -23,3 +23,5 @@ scheduler_events = {
 }
 
 after_install = "biometric_attendance.biometric_attendance.utils.create_default_holiday_templates"
+
+after_migrate = "biometric_attendance.biometric_attendance.utils.setup_default_holidays"

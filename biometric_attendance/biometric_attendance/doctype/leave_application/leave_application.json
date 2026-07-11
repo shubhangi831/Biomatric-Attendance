@@ -1,17 +1,46 @@
 {
-  "doctype": "DocType",
-  "name": "Leave Application",
-  "module": "Biometric Attendance",
-  "custom": 0,
-  "autoname": "hash",
-  "naming_rule": "Random",
-  "fields": [
-    {"fieldname": "employee", "fieldtype": "Link", "options": "Employee", "label": "Employee", "reqd": 1},
-    {"fieldname": "leave_date", "fieldtype": "Date", "label": "Leave Date", "reqd": 1},
-    {"fieldname": "leave_type", "fieldtype": "Select", "options": "Sick Leave", "default": "Sick Leave", "label": "Leave Type"}
-  ],
-  "permissions": [
-    {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
-    {"role": "HR Manager", "read": 1, "write": 1, "create": 1, "delete": 1}
-  ]
+    "doctype": "DocType",
+    "name": "Leave Application",
+    "module": "Biometric Attendance",
+    "custom": 0,
+    "autoname": "hash",
+    "naming_rule": "Random",
+    "fields": [
+        {
+            "fieldname": "employee",
+            "fieldtype": "Link",
+            "options": "Employee",
+            "label": "Employee",
+            "reqd": 1
+        },
+        {
+            "fieldname": "leave_date",
+            "fieldtype": "Date",
+            "label": "Leave Date",
+            "reqd": 1
+        },
+        {
+            "fieldname": "leave_type",
+            "fieldtype": "Select",
+            "options": "Sick Leave",
+            "default": "Sick Leave",
+            "label": "Leave Type"
+        }
+    ],
+    "permissions": [
+        {
+            "role": "System Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        },
+        {
+            "role": "HR Manager",
+            "read": 1,
+            "write": 1,
+            "create": 1,
+            "delete": 1
+        }
+    ]
 }

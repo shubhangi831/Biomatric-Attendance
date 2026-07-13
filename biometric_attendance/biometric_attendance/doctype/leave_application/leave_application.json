@@ -1,17 +1,64 @@
 {
-  "doctype": "DocType",
-  "name": "Leave Application",
-  "module": "Biometric Attendance",
-  "custom": 0,
-  "autoname": "hash",
-  "naming_rule": "Random",
-  "fields": [
-    {"fieldname": "employee", "fieldtype": "Link", "options": "Employee", "label": "Employee", "reqd": 1},
-    {"fieldname": "leave_date", "fieldtype": "Date", "label": "Leave Date", "reqd": 1},
-    {"fieldname": "leave_type", "fieldtype": "Select", "options": "Sick Leave", "default": "Sick Leave", "label": "Leave Type"}
-  ],
-  "permissions": [
-    {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1},
-    {"role": "HR Manager", "read": 1, "write": 1, "create": 1, "delete": 1}
-  ]
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-07-10 17:19:50.112114",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "leave_date",
+  "leave_type"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1
+  },
+  {
+   "fieldname": "leave_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Leave Date",
+   "reqd": 1
+  },
+  {
+   "default": "Sick Leave",
+   "fieldname": "leave_type",
+   "fieldtype": "Select",
+   "label": "Leave Type",
+   "options": "Sick Leave"
+  }
+ ],
+ "links": [],
+ "modified": "2026-07-11 18:46:16.115439",
+ "modified_by": "Administrator",
+ "module": "Biometric Attendance",
+ "name": "Leave Application",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "HR Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

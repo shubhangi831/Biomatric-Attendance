@@ -1,18 +1,85 @@
 {
-  "doctype": "DocType",
-  "name": "Biometric Log",
-  "module": "Biometric Attendance",
-  "custom": 0,
-  "autoname": "hash",
-  "naming_rule": "Random",
-  "fields": [
-    {"fieldname": "biometric_user_id", "fieldtype": "Data", "label": "Biometric User ID", "reqd": 1},
-    {"fieldname": "employee", "fieldtype": "Link", "options": "Employee", "label": "Employee", "description": "Resolved automatically by matching biometric_user_id; left blank if no match found"},
-    {"fieldname": "device", "fieldtype": "Link", "options": "Biometric Device", "label": "Device"},
-    {"fieldname": "punch_time", "fieldtype": "Datetime", "label": "Punch Time", "reqd": 1},
-    {"fieldname": "processed", "fieldtype": "Check", "label": "Processed", "default": "0"}
-  ],
-  "permissions": [
-    {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1}
-  ]
+ "actions": [],
+ "autoname": "hash",
+ "creation": "2026-07-11 12:54:29.806894",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "biometric_user_id",
+  "employee",
+  "employee_name",
+  "device",
+  "punch_time",
+  "processed",
+  "sync_batch"
+ ],
+ "fields": [
+  {
+   "fieldname": "biometric_user_id",
+   "fieldtype": "Data",
+   "label": "Biometric User ID",
+   "reqd": 1
+  },
+  {
+   "description": "Resolved automatically by matching biometric_user_id; left blank if no match found",
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "employee.employee_name",
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Employee Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "device",
+   "fieldtype": "Link",
+   "label": "Device",
+   "options": "Biometric Device"
+  },
+  {
+   "fieldname": "punch_time",
+   "fieldtype": "Datetime",
+   "label": "Punch Time",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "processed",
+   "fieldtype": "Check",
+   "label": "Processed"
+  },
+  {
+   "description": "Timestamp of the sync run that created this record",
+   "fieldname": "sync_batch",
+   "fieldtype": "Data",
+   "label": "Sync Batch",
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-07-11 18:45:51.286449",
+ "modified_by": "Administrator",
+ "module": "Biometric Attendance",
+ "name": "Biometric Log",
+ "naming_rule": "Random",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

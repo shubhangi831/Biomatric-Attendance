@@ -1,7 +1,7 @@
 {
  "actions": [],
  "autoname": "field:device_name",
- "creation": "2026-07-09 18:42:16.948805",
+ "creation": "2026-07-10 18:16:59.579396",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -10,17 +10,15 @@
   "ip_address",
   "port",
   "comm_key",
+  "device_username",
+  "device_password",
   "connection_status",
-  "last_sync_time",
-  "column_break_umcd",
-  "company"
+  "last_sync_time"
  ],
  "fields": [
   {
-   "bold": 1,
    "fieldname": "device_name",
    "fieldtype": "Data",
-   "in_list_view": 1,
    "label": "Device Name",
    "reqd": 1,
    "unique": 1
@@ -51,6 +49,20 @@
    "label": "Comm Key (Password)"
   },
   {
+   "description": "Only needed if your device uses HTTP/web-based login instead of the standard Comm Key protocol",
+   "fieldname": "device_username",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Device Username"
+  },
+  {
+   "description": "Only needed if your device uses HTTP/web-based login instead of the standard Comm Key protocol",
+   "fieldname": "device_password",
+   "fieldtype": "Password",
+   "hidden": 1,
+   "label": "Device Password"
+  },
+  {
    "default": "Never Tested",
    "fieldname": "connection_status",
    "fieldtype": "Select",
@@ -64,20 +76,10 @@
    "fieldtype": "Datetime",
    "label": "Last Sync Time",
    "read_only": 1
-  },
-  {
-   "fieldname": "column_break_umcd",
-   "fieldtype": "Column Break"
-  },
-  {
-   "fieldname": "company",
-   "fieldtype": "Data",
-   "in_list_view": 1,
-   "label": "Company"
   }
  ],
  "links": [],
- "modified": "2026-07-10 17:29:04.333434",
+ "modified": "2026-07-11 18:45:16.662540",
  "modified_by": "Administrator",
  "module": "Biometric Attendance",
  "name": "Biometric Device",
@@ -94,5 +96,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

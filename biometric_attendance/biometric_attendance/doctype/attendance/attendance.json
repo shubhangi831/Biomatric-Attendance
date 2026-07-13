@@ -1,6 +1,6 @@
 {
  "actions": [],
- "autoname": "hash",
+ "autoname": "format:employee",
  "creation": "2026-07-08 18:04:33.708043",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -60,11 +60,11 @@
   }
  ],
  "links": [],
- "modified": "2026-07-09 12:37:01.804756",
+ "modified": "2026-07-10 16:52:50.370903",
  "modified_by": "Administrator",
  "module": "Biometric Attendance",
  "name": "Attendance",
- "naming_rule": "Random",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {

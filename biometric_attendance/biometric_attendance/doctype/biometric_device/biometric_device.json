@@ -79,7 +79,7 @@
   }
  ],
  "links": [],
- "modified": "2026-07-11 13:46:55.149096",
+ "modified": "2026-07-11 18:45:16.662540",
  "modified_by": "Administrator",
  "module": "Biometric Attendance",
  "name": "Biometric Device",
@@ -96,5 +96,7 @@
  ],
  "sort_field": "modified",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

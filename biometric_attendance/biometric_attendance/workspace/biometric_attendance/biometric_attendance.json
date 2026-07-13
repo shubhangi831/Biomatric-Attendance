@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"header1\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Biometric Attendance</b></span>\", \"col\": 12}}, {\"id\": \"card_emp\", \"type\": \"card\", \"data\": {\"card_name\": \"Employee Details\", \"col\": 4}}, {\"id\": \"card_bio\", \"type\": \"card\", \"data\": {\"card_name\": \"Biometric Machine\", \"col\": 4}}, {\"id\": \"card_hol\", \"type\": \"card\", \"data\": {\"card_name\": \"Holiday & Leave\", \"col\": 4}}, {\"id\": \"card_att\", \"type\": \"card\", \"data\": {\"card_name\": \"Attendance\", \"col\": 4}}]",
+ "content": "[{\"id\":\"header1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Biometric Attendance</b></span>\",\"col\":12}},{\"id\":\"card_emp\",\"type\":\"card\",\"data\":{\"card_name\":\"Employee Details\",\"col\":4}},{\"id\":\"card_bio\",\"type\":\"card\",\"data\":{\"card_name\":\"Biometric Machine\",\"col\":4}},{\"id\":\"card_hol\",\"type\":\"card\",\"data\":{\"card_name\":\"Holiday & Leave\",\"col\":4}},{\"id\":\"card_att\",\"type\":\"card\",\"data\":{\"card_name\":\"Attendance\",\"col\":4}}]",
  "creation": "2026-07-08 18:11:43.262771",
  "custom_blocks": [],
  "docstatus": 0,
@@ -38,35 +38,6 @@
    "label": "Shift Type",
    "link_count": 0,
    "link_to": "Shift Type",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Biometric Machine",
-   "link_count": 2,
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Card Break"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Biometric Device",
-   "link_count": 0,
-   "link_to": "Biometric Device",
-   "link_type": "DocType",
-   "onboard": 0,
-   "type": "Link"
-  },
-  {
-   "hidden": 0,
-   "is_query_report": 0,
-   "label": "Biometric Log",
-   "link_count": 0,
-   "link_to": "Biometric Log",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -128,9 +99,48 @@
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Biometric Machine",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Biometric Device",
+   "link_count": 0,
+   "link_to": "Biometric Device",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Biometric Log",
+   "link_count": 0,
+   "link_to": "Biometric Log",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Biometric Sync Settings",
+   "link_count": 0,
+   "link_to": "Biometric Sync Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
   }
  ],
- "modified": "2026-07-10 00:00:00.000000",
+ "modified": "2026-07-11 18:36:40.135930",
  "modified_by": "Administrator",
  "module": "Biometric Attendance",
  "name": "Biometric Attendance",

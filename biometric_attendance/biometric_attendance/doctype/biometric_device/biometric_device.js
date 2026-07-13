@@ -189,18 +189,40 @@ frappe.ui.form.on("Biometric Device", {
 			});
 		}).addClass("btn-primary");
 
+		// frm.add_custom_button(__("Fetch Now"), function () {
+		// 	frappe.call({
+		// 		method: "biometric_attendance.biometric_attendance.biometric_puller.sync_selected_devices",
+		// 		args: { device_names: [frm.doc.name], auto_process: 0 },
+		// 		freeze: true,
+		// 		freeze_message: __("Fetching..."),
+		// 		callback(r) {
+		// 			if (r.message && r.message[0]) {
+		// 				const res = r.message[0];
+		// 				if (res.status === "ok") {
+		// 					frappe.msgprint(
+		// 						`${res.total} record(s) found. Check "Biometric Log" for details.`
+		// 					);
+		// 				} else {
+		// 					frappe.msgprint(`Failed: ${res.error}`);
+		// 				}
+		// 			}
+		// 			frm.reload_doc();
+		// 		},
+		// 	});
+		// });
+
 		frm.add_custom_button(__("Fetch Now"), function () {
 			frappe.call({
 				method: "biometric_attendance.biometric_attendance.biometric_puller.sync_selected_devices",
-				args: { device_names: [frm.doc.name], auto_process: 0 },
+				args: { device_names: [frm.doc.name], auto_process: 1 },
 				freeze: true,
-				freeze_message: __("Fetching..."),
+				freeze_message: __("Fetching and processing..."),
 				callback(r) {
 					if (r.message && r.message[0]) {
 						const res = r.message[0];
 						if (res.status === "ok") {
 							frappe.msgprint(
-								`${res.total} record(s) found. Check "Biometric Log" for details.`
+								`${res.total} record(s) found and processed into Attendance.`
 							);
 						} else {
 							frappe.msgprint(`Failed: ${res.error}`);
@@ -210,7 +232,7 @@ frappe.ui.form.on("Biometric Device", {
 				},
 			});
 		});
-
+		
 		frm.add_custom_button(__("Show Device Users"), function () {
 			frappe.call({
 				method: "biometric_attendance.biometric_attendance.biometric_puller.get_device_employees",

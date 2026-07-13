@@ -1,58 +1,79 @@
 {
-    "doctype": "DocType",
-    "name": "Shift Type",
-    "module": "Biometric Attendance",
-    "custom": 0,
-    "autoname": "field:shift_name",
-    "naming_rule": "By fieldname",
-    "fields": [
-        {
-            "fieldname": "shift_name",
-            "fieldtype": "Data",
-            "label": "Shift Name",
-            "reqd": 1,
-            "unique": 1
-        },
-        {
-            "fieldname": "start_time",
-            "fieldtype": "Time",
-            "label": "Start Time",
-            "reqd": 1
-        },
-        {
-            "fieldname": "end_time",
-            "fieldtype": "Time",
-            "label": "End Time",
-            "reqd": 1
-        },
-        {
-            "fieldname": "grace_period_minutes",
-            "fieldtype": "Int",
-            "label": "Grace Period (minutes)",
-            "default": "60",
-            "description": "How late an employee can check in before being marked Half Day"
-        },
-        {
-            "fieldname": "required_working_hours",
-            "fieldtype": "Float",
-            "label": "Required Working Hours",
-            "default": "8"
-        }
-    ],
-    "permissions": [
-        {
-            "role": "System Manager",
-            "read": 1,
-            "write": 1,
-            "create": 1,
-            "delete": 1
-        },
-        {
-            "role": "HR Manager",
-            "read": 1,
-            "write": 1,
-            "create": 1,
-            "delete": 1
-        }
-    ]
+ "actions": [],
+ "autoname": "field:shift_name",
+ "creation": "2026-07-10 17:19:49.893066",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "shift_name",
+  "start_time",
+  "end_time",
+  "grace_period_minutes",
+  "required_working_hours"
+ ],
+ "fields": [
+  {
+   "fieldname": "shift_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Shift Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "start_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "Start Time",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_time",
+   "fieldtype": "Time",
+   "in_list_view": 1,
+   "label": "End Time",
+   "reqd": 1
+  },
+  {
+   "default": "60",
+   "description": "How late an employee can check in before being marked Half Day",
+   "fieldname": "grace_period_minutes",
+   "fieldtype": "Int",
+   "label": "Grace Period (minutes)"
+  },
+  {
+   "default": "8",
+   "fieldname": "required_working_hours",
+   "fieldtype": "Float",
+   "label": "Required Working Hours"
+  }
+ ],
+ "links": [],
+ "modified": "2026-07-11 18:46:22.727201",
+ "modified_by": "Administrator",
+ "module": "Biometric Attendance",
+ "name": "Shift Type",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "HR Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "track_views": 1
 }

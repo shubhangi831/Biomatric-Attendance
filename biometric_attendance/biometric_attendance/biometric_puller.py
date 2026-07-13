@@ -1,4 +1,5 @@
 import math
+import time
 
 import frappe
 from frappe.utils import now_datetime, get_datetime, add_days
@@ -13,43 +14,37 @@ def get_device_password(device_name):
         return 0
 
 
-def _connect(device_doc, timeout=10):
+def _connect(device_doc, timeout=25):
     import zk
+    from zk.exception import ZKErrorResponse, ZKNetworkError
 
-    z = zk.ZK(
-        device_doc.ip_address,
-        port=device_doc.port or 4370,
-        timeout=timeout,
-        password=get_device_password(device_doc.name),
-        force_udp=False,
-        ommit_ping=True,
-    )
-    return z.connect()
+    password = get_device_password(device_doc.name)
 
+    attempts = [
+        {"force_udp": False, "ommit_ping": True},
+        {"force_udp": True, "ommit_ping": True},
+        {"force_udp": False, "ommit_ping": False},
+        {"force_udp": True, "ommit_ping": False},
+    ]
 
-# @frappe.whitelist()
-# def test_connection(device_name):
-#     if not frappe.db.exists("Biometric Device", device_name):
-#         return {"success": False, "message": "Please save the record first."}
+    last_error = None
+    for attempt_round in range(2):
+        for opts in attempts:
+            try:
+                z = zk.ZK(
+                    device_doc.ip_address,
+                    port=device_doc.port or 4370,
+                    timeout=timeout,
+                    password=password,
+                    **opts,
+                )
+                return z.connect()
+            except (ZKErrorResponse, ZKNetworkError) as e:
+                last_error = e
+                time.sleep(1.5)
+                continue
+    raise last_error
 
-#     device = frappe.get_doc("Biometric Device", device_name)
-#     conn = None
-#     try:
-#         conn = _connect(device, timeout=5)
-#         conn.enable_device()
-#         frappe.db.set_value("Biometric Device", device_name, "connection_status", "Connected")
-#         frappe.db.commit()
-#         return {"success": True, "message": "Connection successful"}
-#     except Exception as e:
-#         frappe.db.set_value("Biometric Device", device_name, "connection_status", "Failed")
-#         frappe.db.commit()
-#         return {"success": False, "message": str(e)}
-#     finally:
-#         if conn:
-#             try:
-#                 conn.disconnect()
-#             except Exception:
-#                 pass
 
 @frappe.whitelist()
 def test_connection(device_name):
@@ -77,7 +72,7 @@ def test_connection(device_name):
 
         conn = None
         try:
-            z = zk.ZK(device.ip_address, port=device.port or 4370, timeout=8, password=password, **opts)
+            z = zk.ZK(device.ip_address, port=device.port or 4370, timeout=20, password=password, **opts)
             conn = z.connect()
             conn.enable_device()
             frappe.db.set_value("Biometric Device", device_name, "connection_status", "Connected")
@@ -110,7 +105,7 @@ def test_connection(device_name):
 
 
 def fetch_from_machine(device_doc):
-    conn = _connect(device_doc, timeout=10)
+    conn = _connect(device_doc, timeout=25)
     try:
         conn.disable_device()
         return conn.get_attendance()
@@ -295,7 +290,7 @@ def get_device_employees(device_name):
             return {"success": False, "message": "Device not found"}
 
         device_doc = frappe.get_doc("Biometric Device", device_name)
-        conn = _connect(device_doc, timeout=10)
+        conn = _connect(device_doc, timeout=25)
         try:
             conn.disable_device()
             users = conn.get_users()
@@ -334,56 +329,6 @@ def sync_all_devices():
         settings = frappe.get_single("Biometric Sync Settings")
         sync_selected_devices(device_names, auto_process=settings.auto_process_to_checkin or 0)
 
-
-def sync_all_devices():
-    device_names = frappe.get_all(
-        "Biometric Device", filters={"connection_type": "LAN Pull"}, pluck="name"
-    )
-    if device_names:
-        settings = frappe.get_single("Biometric Sync Settings")
-        sync_selected_devices(device_names, auto_process=settings.auto_process_to_checkin or 0)
-
-
-# @frappe.whitelist()
-# def bulk_create_employees(users_json, shift_type=None):
-#     """Creates Employee records from the 'Show Device Users' list for
-#     whichever device IDs aren't already mapped. Expects a JSON list of
-#     {"device_id": ..., "device_name": ...} dicts."""
-#     import json
-
-#     if isinstance(users_json, str):
-#         users = json.loads(users_json)
-#     else:
-#         users = users_json
-
-#     created, skipped = 0, 0
-
-#     for u in users:
-#         device_id = str(u.get("device_id") or "").strip()
-#         device_name = str(u.get("device_name") or "").strip()
-
-#         if not device_id:
-#             continue
-
-#         if frappe.db.exists("Employee", {"biometric_user_id": device_id}):
-#             skipped += 1
-#             continue
-
-#         employee_name = device_name.title() if device_name else f"Employee {device_id}"
-
-#         frappe.get_doc(
-#             {
-#                 "doctype": "Employee",
-#                 "employee_name": employee_name,
-#                 "biometric_user_id": device_id,
-#                 "shift_type": shift_type,
-#                 "status": "Active",
-#             }
-#         ).insert(ignore_permissions=True)
-#         created += 1
-
-#     frappe.db.commit()
-#     return {"created": created, "skipped": skipped}
 
 @frappe.whitelist()
 def bulk_create_employees(users_json, shift_type=None):
@@ -431,6 +376,3 @@ def bulk_create_employees(users_json, shift_type=None):
 
     frappe.db.commit()
     return {"created": created, "skipped": skipped, "failed": failed}
-
-
-

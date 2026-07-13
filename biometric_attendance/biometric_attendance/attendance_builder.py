@@ -56,14 +56,27 @@ def build_attendance_for_day(employee, date_key, punch_times):
 		if existing.out_time:
 			all_times.append(get_datetime(existing.out_time))
 
-	in_time = min(all_times)
-	out_time = max(all_times)
-	working_hours = round((out_time - in_time).total_seconds() / 3600, 2)
+	unique_times = sorted(set(all_times))
+	in_time = unique_times[0]
+
+	if len(unique_times) > 1:
+		out_time = unique_times[-1]
+		working_hours = round((out_time - in_time).total_seconds() / 3600, 2)
+	else:
+		# Only one punch found for the whole day — most likely the employee
+		# forgot to punch the other side (in or out). Don't fabricate an
+		# out_time equal to in_time; leave it blank and don't penalize them
+		# with a Half Day just because working_hours computes to 0.
+		out_time = None
+		working_hours = 0
 
 	emp_doc = frappe.get_doc("Employee", employee)
 	shift = frappe.get_doc("Shift Type", emp_doc.shift_type) if emp_doc.shift_type else None
 
-	status = compute_status(in_time, working_hours, shift)
+	if out_time is None:
+		status = compute_status_single_punch(in_time, shift)
+	else:
+		status = compute_status(in_time, working_hours, shift)
 
 	if existing_name:
 		doc = frappe.get_doc("Attendance", existing_name)
@@ -86,6 +99,23 @@ def build_attendance_for_day(employee, date_key, punch_times):
 				"status": status,
 			}
 		).insert(ignore_permissions=True)
+
+
+def compute_status_single_punch(in_time, shift):
+	"""Only one punch that day — give benefit of the doubt: Present unless
+	the single punch itself is very late (in which case Half Day)."""
+	if shift:
+		start_seconds = shift.start_time.total_seconds()
+		cutoff_minutes = int(start_seconds // 60)
+		cutoff_minutes += shift.grace_period_minutes or 0
+	else:
+		cutoff_minutes = 11 * 60
+
+	in_minutes = in_time.hour * 60 + in_time.minute
+
+	if in_minutes > cutoff_minutes:
+		return "Half Day"
+	return "Present"
 
 
 def compute_status(in_time, working_hours, shift):
@@ -141,13 +171,10 @@ def mark_absentees_and_leaves(date=None):
 
 
 def is_holiday(date):
-	# Holiday Calendar Item (child table under Holiday Calendar) is the
-	# single source of truth.
 	return bool(frappe.db.exists("Holiday Calendar Item", {"holiday_date": date}))
 
 
 def get_approved_leave(employee, date):
-	"""Returns the Leave Application already on file for this employee/date, if any."""
 	return frappe.db.get_value(
 		"Leave Application",
 		{"employee": employee, "leave_date": date},

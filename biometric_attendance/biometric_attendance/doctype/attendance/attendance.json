@@ -1,6 +1,6 @@
 {
  "actions": [],
- "autoname": "format:{employee_name}-{biometric_user_id}",
+ "autoname": "hash",
  "creation": "2026-07-10 17:19:50.513653",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -45,13 +45,13 @@
   },
   {
    "fieldname": "in_time",
-   "fieldtype": "Time",
+   "fieldtype": "Datetime",
    "in_list_view": 1,
    "label": "In Time"
   },
   {
    "fieldname": "out_time",
-   "fieldtype": "Time",
+   "fieldtype": "Datetime",
    "in_list_view": 1,
    "label": "Out Time"
   },
@@ -62,7 +62,7 @@
   }
  ],
  "links": [],
- "modified": "2026-07-11 18:44:34.912743",
+ "modified": "2026-07-13 16:54:50.010826",
  "modified_by": "Administrator",
  "module": "Biometric Attendance",
  "name": "Attendance",

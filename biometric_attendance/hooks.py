@@ -25,3 +25,10 @@ scheduler_events = {
 after_install = "biometric_attendance.biometric_attendance.utils.create_default_holiday_templates"
 
 after_migrate = "biometric_attendance.biometric_attendance.utils.setup_default_holidays"
+
+website_route_rules = [
+	{"from_route": "/iclock/cdata", "to_route": "iclock_cdata"},
+	{"from_route": "/iclock/cdata.aspx", "to_route": "iclock_cdata"},
+	{"from_route": "/iclock/getrequest", "to_route": "iclock_getrequest"},
+	{"from_route": "/iclock/getrequest.aspx", "to_route": "iclock_getrequest"},
+]

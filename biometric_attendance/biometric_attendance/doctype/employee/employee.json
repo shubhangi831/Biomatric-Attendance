@@ -1,6 +1,7 @@
 {
  "actions": [],
  "autoname": "field:employee_name",
+ "creation": "2026-07-14 18:10:53.296857",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
@@ -9,13 +10,15 @@
   "designation",
   "biometric_user_id",
   "shift_type",
-  "status"
+  "status",
+  "biometric_device"
  ],
  "fields": [
   {
    "fieldname": "employee_name",
    "fieldtype": "Data",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Employee Name",
    "reqd": 1,
    "unique": 1
@@ -35,6 +38,7 @@
    "fieldname": "biometric_user_id",
    "fieldtype": "Data",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Biometric Machine User ID",
    "reqd": 1,
    "unique": 1
@@ -48,6 +52,14 @@
    "reqd": 1
   },
   {
+   "description": "Which biometric device this employee is enrolled on",
+   "fieldname": "biometric_device",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Biometric Device",
+   "options": "Biometric Device"
+  },
+  {
    "default": "Active",
    "fieldname": "status",
    "fieldtype": "Select",
@@ -56,6 +68,8 @@
   }
  ],
  "links": [],
+ "modified": "2026-07-18 14:52:17.509130",
+ "modified_by": "Administrator",
  "module": "Biometric Attendance",
  "name": "Employee",
  "naming_rule": "By fieldname",

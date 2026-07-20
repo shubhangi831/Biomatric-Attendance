@@ -331,10 +331,11 @@ def sync_all_devices():
 
 
 @frappe.whitelist()
-def bulk_create_employees(users_json, shift_type=None):
+def bulk_create_employees(users_json, shift_type=None, source_device=None):
     """Creates Employee records from the 'Show Device Users' list for
     whichever device IDs aren't already mapped. Expects a JSON list of
-    {"device_id": ..., "device_name": ...} dicts."""
+    {"device_id": ..., "device_name": ...} dicts. source_device is the
+    Biometric Device record name these users came from."""
     import json
 
     if isinstance(users_json, str):
@@ -346,7 +347,7 @@ def bulk_create_employees(users_json, shift_type=None):
 
     for u in users:
         device_id = str(u.get("device_id") or "").strip()
-        device_name = str(u.get("device_name") or "").strip()
+        name_on_device = str(u.get("device_name") or "").strip()
 
         if not device_id:
             continue
@@ -355,7 +356,7 @@ def bulk_create_employees(users_json, shift_type=None):
             skipped += 1
             continue
 
-        employee_name = device_name.title() if device_name else f"Employee {device_id}"
+        employee_name = name_on_device.title() if name_on_device else f"Employee {device_id}"
 
         if frappe.db.exists("Employee", {"employee_name": employee_name}):
             employee_name = f"{employee_name} ({device_id})"
@@ -367,12 +368,32 @@ def bulk_create_employees(users_json, shift_type=None):
                     "employee_name": employee_name,
                     "biometric_user_id": device_id,
                     "shift_type": shift_type,
+                    "biometric_device": source_device,
                     "status": "Active",
                 }
             ).insert(ignore_permissions=True)
             created += 1
         except Exception as e:
-            failed.append({"device_id": device_id, "name": device_name, "error": str(e)})
+            failed.append({"device_id": device_id, "name": name_on_device, "error": str(e)})
 
     frappe.db.commit()
     return {"created": created, "skipped": skipped, "failed": failed}
+
+
+
+
+@frappe.whitelist()
+def process_device_logs(device_name):
+    from biometric_attendance.biometric_attendance.attendance_builder import process_logs
+
+    process_logs(device=device_name)
+
+    unprocessed_count = frappe.db.count(
+        "Biometric Log", {"device": device_name, "processed": 0}
+    )
+    total_count = frappe.db.count("Biometric Log", {"device": device_name})
+
+    return {
+        "message": f"Processed logs for {device_name}. "
+        f"{total_count - unprocessed_count} of {total_count} logs now linked to Attendance."
+    }

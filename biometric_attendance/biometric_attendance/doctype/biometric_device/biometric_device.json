@@ -13,6 +13,7 @@
   "device_username",
   "device_password",
   "connection_status",
+  "serial_number",
   "last_sync_time"
  ],
  "fields": [
@@ -71,6 +72,12 @@
    "options": "Never Tested\nConnected\nFailed",
    "read_only": 1
   },
+  {
+    "fieldname": "serial_number",
+    "fieldtype": "Data",
+    "label": "Device Serial Number",
+    "description": "Only for Push devices — exact serial number the machine sends (e.g. TBS2260500936). Found in Menu > System > Device Info."
+    },
   {
    "fieldname": "last_sync_time",
    "fieldtype": "Datetime",

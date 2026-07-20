@@ -2,10 +2,18 @@ import frappe
 from frappe.utils import getdate, get_datetime, nowdate
 
 
-def process_logs():
+# def process_logs():
+# 	logs = frappe.get_all(
+# 		"Biometric Log",
+# 		filters={"processed": 0},
+# 		fields=["name", "employee", "punch_time", "biometric_user_id"],
+def process_logs(device=None):
+	filters = {"processed": 0}
+	if device:
+		filters["device"] = device
 	logs = frappe.get_all(
 		"Biometric Log",
-		filters={"processed": 0},
+		filters=filters,
 		fields=["name", "employee", "punch_time", "biometric_user_id"],
 	)
 
@@ -192,3 +200,4 @@ def mark_on_leave(employee, date, leave_type=None):
 			"status": "On Leave",
 		}
 	).insert(ignore_permissions=True)
+ 

@@ -18,6 +18,7 @@
    "fieldname": "employee",
    "fieldtype": "Link",
    "in_list_view": 1,
+   "in_standard_filter": 1,
    "label": "Employee",
    "options": "Employee",
    "reqd": 1
@@ -62,7 +63,7 @@
   }
  ],
  "links": [],
- "modified": "2026-07-13 16:54:50.010826",
+ "modified": "2026-07-18 12:58:17.980646",
  "modified_by": "Administrator",
  "module": "Biometric Attendance",
  "name": "Attendance",

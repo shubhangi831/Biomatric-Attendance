@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\":\"header1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Biometric Attendance</b></span>\",\"col\":12}},{\"id\":\"card_emp\",\"type\":\"card\",\"data\":{\"card_name\":\"Employee Details\",\"col\":4}},{\"id\":\"card_bio\",\"type\":\"card\",\"data\":{\"card_name\":\"Biometric Machine\",\"col\":4}},{\"id\":\"card_hol\",\"type\":\"card\",\"data\":{\"card_name\":\"Holiday & Leave\",\"col\":4}},{\"id\":\"card_att\",\"type\":\"card\",\"data\":{\"card_name\":\"Attendance\",\"col\":4}}]",
+ "content": "[{\"id\":\"header1\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Biometric Attendance</b></span>\",\"col\":12}},{\"id\":\"card_emp\",\"type\":\"card\",\"data\":{\"card_name\":\"Employee Details\",\"col\":4}},{\"id\":\"card_bio\",\"type\":\"card\",\"data\":{\"card_name\":\"Biometric Machine\",\"col\":4}},{\"id\":\"card_hol\",\"type\":\"card\",\"data\":{\"card_name\":\"Holiday & Leave\",\"col\":4}},{\"id\":\"card_att\",\"type\":\"card\",\"data\":{\"card_name\":\"Attendance\",\"col\":4}},{\"id\":\"yR-jhm2gg-\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"doctype\",\"col\":3}}]",
  "creation": "2026-07-08 18:11:43.262771",
  "custom_blocks": [],
  "docstatus": 0,
@@ -140,7 +140,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-07-11 18:36:40.135930",
+ "modified": "2026-07-21 14:10:24.765579",
  "modified_by": "Administrator",
  "module": "Biometric Attendance",
  "name": "Biometric Attendance",
@@ -151,6 +151,15 @@
  "quick_lists": [],
  "roles": [],
  "sequence_id": 1.0,
- "shortcuts": [],
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "doctype",
+   "link_to": "DocType",
+   "stats_filter": "[]",
+   "type": "DocType"
+  }
+ ],
  "title": "Biometric Attendance"
 }
